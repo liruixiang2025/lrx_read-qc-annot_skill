@@ -1,0 +1,23 @@
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - scanpy
+  - python-igraph
+  - leidenalg
+  - anndata
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - seaborn
+  - r-base=4.3
+  - r-ggplot2
+  - r-cowplot
+  - r-patchwork
+  - r-dplyr
+  - r-data.table
+  - r-stringr
+  - r-matrix
+  - r-remotes

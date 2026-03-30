@@ -1,0 +1,62 @@
+# UMAP cloud plotting parameters (R)
+# Run:
+# Rscript scripts/plot_umap_cloud.R --params references/umap_plot_params.txt
+
+# Runtime environment declaration (WSL/Linux)
+# This skill must run in this env to avoid package conflicts.
+# Leave runtime env unset to use the default self-contained location:
+# <skill_root>/_runtime/
+# runtime_mamba_root_prefix =
+# runtime_conda_pkgs_dirs =
+# runtime_env_prefix =
+# runtime_r_libs_user =
+
+# Input mode: python_csv or seurat_rds
+input_mode = python_csv
+
+# For python_csv mode (typically outputs of run_read_qc_annot.py)
+metadata_csv = ./cell_metadata.csv
+umap_csv = ./umap_coordinates.csv
+cluster_col = cell_type_annot
+
+# For seurat_rds mode
+seurat_rds_path =
+seurat_reduction = umap
+
+# Output controls
+output_dir = ./figures
+output_prefix = umap_cloud
+output_format = pdf
+
+# Plot style
+facet_label =
+# point_size_mode: auto | fixed
+point_size_mode = auto
+point_size = 0.3
+point_size_multiplier = 1.5
+auto_pt_ref_n = 5000
+auto_pt_ref_size = 0.42
+auto_pt_exponent = 0.45
+auto_pt_min = 0.12
+auto_pt_max = 0.75
+point_alpha = 1.0
+plot_minor_classes_on_top = true
+show_legend_on_map = false
+save_legend = true
+legend_ncol = 2
+
+# Figure size
+plot_width = 2
+plot_height = 2
+legend_width = 2
+legend_height = 2
+dpi = 600
+
+# Optional custom color list (comma-separated hex). Leave empty for default palette.
+palette_colors = #E41A1C,#377EB8,#4DAF4A,#984EA3,#FF7F00,#A65628,#F781BF,#999999,#66C2A5,#FC8D62,#8DA0CB,#E78AC3,#A6D854
+
+# 5k-50k benchmark settings for scripts/benchmark_ptsize_5k_50k.R
+# Relative paths are resolved against this params file location.
+benchmark_output_dir = ./ptsize_benchmark
+benchmark_target_cells = 5000,10000,20000,50000
+benchmark_candidate_ptsize = 0.16,0.22,0.30,0.38,0.46,0.55,0.63

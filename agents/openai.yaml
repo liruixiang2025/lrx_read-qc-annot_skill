@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read QC Annot"
+  short_description: "Single-cell read, QC, and marker annotation workflow"
+  default_prompt: "Use $read-qc-annot to run scRNA-seq reading, QC, and marker-based annotation."

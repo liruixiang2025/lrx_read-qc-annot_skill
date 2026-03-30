@@ -1,0 +1,8 @@
+# Extra R packages to install in this skill env
+# One package name per line
+
+ggsci
+future
+# Optional heavy packages (install only if you use seurat_rds mode):
+# Seurat
+# clustree

@@ -1,0 +1,52 @@
+# FIRST USE NOTE (run once before first real task)
+# Skill: read-qc-annot
+# Goal: prepare a stable, isolated Linux environment and verify runtime.
+
+###############################################################################
+# 0) Prerequisites (Windows side)
+###############################################################################
+# - WSL2 is available.
+# - D drive has enough free space.
+# - Skill folder exists at:
+#   /absolute/path/to/read-qc-annot
+
+###############################################################################
+# 1) Build/update the isolated env (idempotent)
+###############################################################################
+SKILL_ROOT="/absolute/path/to/read-qc-annot"
+wsl -e bash -lc "bash '${SKILL_ROOT}/scripts/setup_linux_env.sh' --params '${SKILL_ROOT}/references/linux_env_params.txt'"
+
+###############################################################################
+# 2) Verify key Python/R dependencies in that env
+###############################################################################
+wsl -e bash -lc "export MAMBA_ROOT_PREFIX='${SKILL_ROOT}/_runtime/micromamba-root'; export R_LIBS_USER='${SKILL_ROOT}/_runtime/skill-envs/read-qc-annot-rlibs'; '${SKILL_ROOT}/_runtime/tools/bin/micromamba' run -p '${SKILL_ROOT}/_runtime/skill-envs/read-qc-annot' python - <<'PY'
+import scanpy, anndata, pandas, numpy, scipy, igraph, leidenalg
+print('python_deps_ok')
+PY"
+
+wsl -e bash -lc "export MAMBA_ROOT_PREFIX='${SKILL_ROOT}/_runtime/micromamba-root'; export R_LIBS_USER='${SKILL_ROOT}/_runtime/skill-envs/read-qc-annot-rlibs'; '${SKILL_ROOT}/_runtime/tools/bin/micromamba' run -p '${SKILL_ROOT}/_runtime/skill-envs/read-qc-annot' Rscript - <<'RS'
+library(ggplot2)
+library(cowplot)
+library(patchwork)
+cat('r_deps_ok\n')
+RS"
+
+###############################################################################
+# 3) (Optional) Run a quick smoke test
+###############################################################################
+# Replace paths for your own test set.
+# wsl -e bash -lc "bash /mnt/d/xunicpan/skll1test/run_skill_test.sh"
+
+###############################################################################
+# 4) Daily usage after first setup
+###############################################################################
+# - Usually skip this firstnote and run the pipeline directly:
+#   - Python process:
+#     bash '${SKILL_ROOT}/scripts/run_read_qc_annot_in_env.sh' ...
+#   - R plotting:
+#     bash '${SKILL_ROOT}/scripts/run_plot_umap_in_env.sh' ...
+#
+# - Re-run section (1) only when:
+#   - dependency changes,
+#   - environment corruption,
+#   - moving to another machine.

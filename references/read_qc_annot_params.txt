@@ -1,0 +1,54 @@
+# Read/QC/Annot parameter template
+# Edit values and pass this file to:
+# python scripts/run_read_qc_annot.py --input <path> --output <dir> --params <this_file> --markers <marker_tsv>
+
+# Runtime environment declaration (WSL/Linux)
+# This skill must run in this env to avoid package conflicts.
+# Leave runtime env unset to use the default self-contained location:
+# <skill_root>/_runtime/
+# runtime_mamba_root_prefix =
+# runtime_conda_pkgs_dirs =
+# runtime_env_prefix =
+# runtime_r_libs_user =
+
+# Input controls
+input_format = auto
+input_file_pattern = *.h5
+merge_samples = true
+merge_join = outer
+sample_id_from_filename = true
+species = human
+sample_id =
+markers_file =
+
+# QC filters
+min_genes = 200
+max_genes = 8000
+min_counts = 500
+max_counts = 60000
+max_mito_pct = 20.0
+max_hb_pct = 5.0
+min_cells_per_gene = 3
+
+# Preprocess + clustering
+normalize_target_sum = 10000
+n_top_hvg = 2000
+hvg_batch_key = sample_id
+scale_data = false
+scale_max_value = 10.0
+n_pcs = 30
+n_neighbors = 15
+leiden_resolution = 0.8
+run_umap = true
+random_state = 0
+
+# Annotation behavior
+annotation_min_score = 0.15
+force_no_unknown = true
+# unknown_label is an internal temporary tag before spatial reassignment.
+# When force_no_unknown=true, final cell_type_annot should not keep this label.
+unknown_label = Unknown
+unknown_reassign_method = umap_knn
+unknown_reassign_k = 25
+unknown_reassign_pca_dims = 15
+unknown_reassign_weighted = true
